@@ -6,7 +6,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>1929·余波：大萧条怎样动摇欧洲 · v13</title>
+<title>1929·余波：大萧条怎样动摇欧洲</title>
 <style>
   :root{
     --paper:#f4ead7;
@@ -201,6 +201,26 @@
   .conclusion{margin-top:18px;border-top:3px double var(--line);padding-top:16px;font-size:17px;color:var(--ink)}
   .thanks{margin-top:20px;font-size:15px;letter-spacing:.16em;color:var(--muted)}
 
+  /* 退出 */
+  .exit-row{margin-top:20px}
+  .exit-btn{
+    font:inherit;font-size:15px;letter-spacing:.16em;cursor:pointer;
+    color:var(--red);background:var(--paper);border:1px solid var(--red);
+    padding:9px 30px;transition:background .15s,color .15s;
+  }
+  .exit-btn:hover{background:var(--red);color:var(--paper)}
+
+  /* 结论页：左边跨时代对照，右边结论栏，压缩纵向高度 */
+  .grid4{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:22px;align-items:start}
+  .rail4{border-left:1px solid var(--line);padding-left:20px}
+  .rail4 .conclusion{margin-top:0;border-top:none;padding-top:0;font-size:15px;line-height:1.75}
+  .rail4 .thanks{margin-top:18px;font-size:13.5px;letter-spacing:.14em}
+  .rail4 .exit-row{margin-top:14px}
+  @media (max-width:940px){
+    .grid4{grid-template-columns:1fr;gap:12px}
+    .rail4{border-left:none;border-top:1px solid var(--line);padding-left:0;padding-top:12px}
+  }
+
   /* 导航 */
   nav{
     display:flex;align-items:center;justify-content:space-between;gap:12px;
@@ -217,6 +237,141 @@
   .dot{width:12px;height:12px;border:1px solid var(--line);background:transparent;cursor:pointer;padding:0;border-radius:50%}
   .dot.active{background:var(--red);border-color:var(--red)}
   .page-no{font-family:Georgia,serif;color:var(--muted);font-size:14px;min-width:70px;text-align:center}
+
+  .absent{font-size:14px;line-height:1.75;color:var(--ink);background:rgba(143,29,29,.055);
+    border-left:5px solid var(--red);padding:10px 14px;margin-top:14px}
+  .absent b{color:var(--red)}
+  #autoBtn{display:none}
+  #autoBtn:disabled{opacity:.4;cursor:default}
+
+  /* ---- 数据页：一屏版式（目标：1366×768 不滚动）---- */
+  #s2 h2{font-size:clamp(20px,2vw,26px);margin-bottom:10px;padding-bottom:6px}
+  #s2 h2 .sub{font-size:12px;margin-left:10px}
+  .dash{display:grid;grid-template-columns:minmax(280px,31%) 1fr;gap:14px 30px;align-items:start}
+  .dash-left,.dash-right{min-width:0}
+  #s2 .data-head{min-height:0;margin-bottom:0}
+  #s2 .big-year{font-size:32px;line-height:1.15}
+  #s2 .big-year::before{font-size:13px}
+  #s2 .year-meta{font-size:13.5px;min-height:0;line-height:1.5;margin-top:4px;
+    border-left-width:4px;padding-left:10px;font-weight:normal;color:var(--muted)}
+  #s2 .slider-wrap{margin-top:8px;gap:8px;flex-wrap:wrap}
+  #s2 .slider-wrap input[type=range]{height:24px}
+  #s2 .tick-row{height:16px;margin-bottom:2px}
+  #s2 .tick-row span{font-size:11px}
+  #s2 .small-btn{font-size:11.5px;padding:4px 10px}
+  .world-strip{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;
+    border-top:1px dashed var(--line);padding-top:8px;font-size:11.5px;color:var(--muted)}
+  .world-strip span{display:inline-flex;align-items:baseline;gap:5px}
+  .world-strip b{font-weight:normal}
+  .world-strip em{font-style:normal;font-family:Georgia,serif;font-size:15px;
+    color:var(--red);font-weight:bold;font-variant-numeric:tabular-nums}
+  #s2 table{font-size:13.5px}
+  #s2 th,#s2 td{padding:6px 10px}
+  #s2 .table-wrap{border:1px solid var(--line)}
+  #s2 .nazi-panel{margin-top:10px;padding:8px 12px;border-width:1px}
+  #s2 .nazi-panel .np-title{font-size:13px}
+  #s2 .nazi-panel .np-sub{font-size:11px}
+  #s2 .np-line{display:flex;align-items:baseline;gap:16px;margin-top:2px}
+  #s2 .nazi-panel .np-num{font-size:28px;margin:0;line-height:1.15}
+  #s2 .nazi-panel .np-desc{font-size:11.5px;line-height:1.5;color:var(--muted)}
+  #s2 .nazi-panel .np-elections{margin-top:6px;padding-top:6px;gap:6px}
+  #s2 .nazi-panel .np-e{font-size:11px;padding:2px 8px}
+  #s2 .trend{margin-top:12px;padding:6px 12px 4px}
+  #s2 .trend-title{font-size:11.5px;margin-bottom:0}
+  #s2 .trend-legend{font-size:11.5px;gap:16px;margin-top:2px}
+  #s2 .foot2{display:flex;gap:16px;align-items:flex-start;margin-top:8px}
+  #s2 .absent{font-size:11px;line-height:1.55;padding:5px 10px;margin:0;flex:1}
+  #s2 .src{font-size:11px;margin:0;max-width:46%}
+  #s2 .src summary{cursor:pointer;color:var(--muted);outline:none}
+  #s2 .src p{margin:6px 0 0;line-height:1.55;max-height:120px;overflow:auto}
+
+  /* 放映模式：?demo=1 —— 只留数据页，字号按投影放大 */
+  body.demo{padding:0;background:var(--paper);overflow:hidden}
+  body.demo .paper{max-width:none;margin:0;min-height:100vh;border:none;outline:none;
+    box-shadow:none;padding:2.6vh 4vw 1.6vh}
+  body.demo .paper::before{display:none}
+  body.demo .masthead{display:none}
+  body.demo nav{display:none}
+  body.demo #s2 .src{display:none}
+  body.demo h2{font-size:clamp(20px,1.9vw,30px);margin-bottom:8px;padding-bottom:6px}
+  body.demo h2 .sub{font-size:13px}
+  body.demo .data-head{min-height:0;margin-bottom:2px}
+  body.demo .big-year{font-size:clamp(52px,6.4vw,96px)}
+  body.demo .year-meta{font-size:clamp(16px,1.5vw,24px);min-height:0;margin-top:2px;
+    border-left-width:6px;padding-left:16px}
+  body.demo .slider-wrap{margin-top:6px}
+  body.demo .slider-wrap input[type=range]{height:38px}
+  body.demo .tick-row span{font-size:16px}
+  body.demo #autoBtn{display:inline-block;font-size:15px;padding:7px 16px}
+  body.demo .bars{margin-top:12px}
+  body.demo .bars-title{font-size:16px}
+  body.demo .absent{font-size:13.5px;padding:7px 12px;margin-top:10px}
+  body.demo #s2.active{height:calc(100vh - 6vh);display:flex;flex-direction:column;justify-content:center}
+  body.demo #s2 .dash{gap:16px 36px}
+  body.demo #s4.active{min-height:calc(100vh - 6vh);display:flex;flex-direction:column;justify-content:center}
+  body.demo .exit-btn{font-size:18px;padding:12px 40px}
+  body.demo .exit-row{margin-top:26px}
+  body.demo .trend{margin-top:12px;padding:8px 12px}
+  body.demo .trend-title{font-size:12.5px}
+  body.demo #s2 .foot2{margin-top:10px}
+  body.demo #s2 .src{display:none}
+
+  /* 矮屏（笔记本 768 左右）：进一步收缩，保证一屏不滚动 */
+  @media (max-height:880px){
+    body{padding:8px 10px 10px}
+    .paper{padding:16px 26px 10px}
+    .masthead{padding-bottom:6px;margin-bottom:8px}
+    .masthead .left{font-size:12px}
+    nav{margin-top:8px;padding-top:7px}
+    nav button{font-size:14px;padding:5px 14px}
+    #s2 h2{font-size:19px;margin-bottom:5px;padding-bottom:4px}
+    #s2 h2 .sub{font-size:11px}
+    #s2 .big-year{font-size:25px}
+    #s2 .big-year::before{font-size:12px}
+    #s2 .year-meta{font-size:12px;line-height:1.4}
+    #s2 table{font-size:12.5px}
+    #s2 th,#s2 td{padding:4px 9px}
+    #s2 .nazi-panel{padding:6px 10px}
+    #s2 .nazi-panel .np-num{font-size:22px}
+    #s2 .nazi-panel .np-elections{display:none}
+    #s2 .nazi-panel .np-sub{display:none}
+    #s2 .trend svg{max-height:152px}
+    #s2 .foot2{margin-top:6px}
+    #s2 .absent{font-size:10.5px;padding:4px 9px}
+
+    #s4 h2{font-size:21px;margin-bottom:8px;padding-bottom:5px}
+    #s4 .logic{margin:6px 0 12px;gap:6px}
+    #s4 .logic .step{padding:8px 10px}
+    #s4 .logic .step .sn{font-size:17px}
+    #s4 .logic .step .st{font-size:15px;margin:2px 0}
+    #s4 .logic .step .sd{font-size:11.5px}
+    #s4 .logic .arr{font-size:17px}
+    #s4 .judgement{font-size:13.5px;padding:8px 12px;line-height:1.6}
+    #s4 .contrast{margin-top:10px;padding:10px 12px}
+    #s4 .contrast h3{font-size:16px}
+    #s4 .contrast .cnote{font-size:11px;margin-bottom:6px}
+    #s4 .contrast .cgrid{gap:10px}
+    #s4 .contrast .cbox{padding:8px 10px}
+    #s4 .contrast .cbox .cb-t{font-size:13px}
+    #s4 .contrast .cbox .cb-n{font-size:26px}
+    #s4 .contrast .cbox .cb-d{font-size:11.5px;line-height:1.5}
+    #s4 .contrast .cwarn{font-size:11px;margin-top:8px;padding-top:6px}
+    #s4 .conclusion{font-size:14.5px;padding-top:10px;margin-top:10px}
+    #s4 .thanks{margin-top:10px;font-size:13px}
+    #s4 .exit-row{margin-top:10px}
+    #s4 .exit-btn{font-size:14px;padding:7px 24px;letter-spacing:.12em}
+  }
+  @media (max-height:700px){
+    body{padding:4px 8px 6px}
+    .paper{padding:10px 18px 8px}
+    .masthead{display:none}
+    nav{margin-top:4px;padding-top:4px}
+    #s2 .big-year{font-size:22px}
+    #s2 .year-meta{font-size:11px}
+    #s2 .trend svg{max-height:104px}
+    #s2 .foot2{display:none}
+    #s2 .nazi-panel{display:none}
+  }
 
   @media (max-width:760px){
     .paper{padding:20px 18px 14px;outline-offset:-8px}
@@ -239,7 +394,7 @@
 <body>
 <div class="paper">
   <header class="masthead">
-    <div class="left">通识课 <strong>《和平视域下的欧洲近代史》</strong> · 小组汇报演示</div>
+    <div class="left">通识课 <strong>《和平学视角下的欧洲近现代史》</strong> · 小组汇报演示</div>
     <div class="right"><button id="fsBtn" class="small-btn">全屏放映</button></div>
   </header>
 
@@ -250,7 +405,7 @@
         <div class="kicker">EUROPE 1929 — 1933</div>
         <div class="year">1929</div>
         <h1>余波：大萧条怎样动摇欧洲</h1>
-        <p class="lead">从华尔街到欧洲，一场衰退怎样动摇和平</p>
+        <p class="lead">大萧条时期的欧洲——一场关于消极和平的压力测试</p>
         <button class="start-btn" id="startBtn">点击进入</button>
         <div class="seal"><span>1929</span><span>THE</span><span>AFTERSHOCK</span></div>
       </div>
@@ -259,50 +414,61 @@
     <!-- 2 数据档案：拖动时间轴 -->
     <section class="screen" id="s2">
       <h2>数据档案：拖动年份看各国<span class="sub">1929—1933 · 危机深化五年</span></h2>
-      <div class="data-head">
-        <div class="big-year" id="bigYear">1932</div>
-        <div class="year-meta" id="yearMeta"></div>
-      </div>
-      <div class="slider-wrap">
-        <div class="slider-track">
-          <input type="range" id="yearSlider" min="0" max="4" value="3" step="1" aria-label="选择年份">
-          <div class="tick-row" id="tickRow"></div>
+
+      <div class="dash">
+        <div class="dash-left">
+          <div class="big-year" id="bigYear">1932</div>
+          <div class="year-meta" id="yearMeta"></div>
+          <div class="slider-wrap">
+            <div class="slider-track">
+              <input type="range" id="yearSlider" min="0" max="4" value="3" step="1" aria-label="选择年份">
+              <div class="tick-row" id="tickRow"></div>
+            </div>
+            <button class="small-btn" id="resetYear">回到 1929</button>
+            <button class="small-btn" id="autoBtn">▶ 逐年演进</button>
+          </div>
+          <div class="world-strip">
+            <span><b>世界工业</b><em id="worldInd"></em></span>
+            <span><b>世界贸易</b><em id="worldTrade"></em></span>
+            <span><b>当年最高</b><em id="peakCountry"></em></span>
+          </div>
         </div>
-        <button class="small-btn" id="resetYear">回到 1929</button>
-      </div>
-      <div class="table-wrap">
-        <table id="dataTable">
-          <colgroup><col class="c0"><col class="c1"><col class="c2"><col class="c3"></colgroup>
-          <thead>
-            <tr><th>国家</th><th>工业失业率（%）</th><th>工业产出（1929=100）</th><th>失业率较 1929</th></tr>
-          </thead>
-          <tbody></tbody>
-        </table>
-      </div>
-      <div class="nazi-panel">
-        <div class="np-head">
-          <span class="np-title">政治风向：德国纳粹党国会得票率</span>
-          <span class="np-sub">失业率飙升的同一时期，极端势力怎样崛起</span>
+
+        <div class="dash-right">
+          <div class="table-wrap">
+            <table id="dataTable">
+              <colgroup><col class="c0"><col class="c1"><col class="c2"><col class="c3"></colgroup>
+              <thead>
+                <tr><th>国家</th><th>工业失业率（%）</th><th>工业产出（1929=100）</th><th>失业率较 1929</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+
+          <div class="nazi-panel">
+            <div class="np-head">
+              <span class="np-title">政治风向：德国纳粹党国会得票率</span>
+              <span class="np-sub">失业率飙升的同一时期，极端势力怎样崛起</span>
+            </div>
+            <div class="np-line">
+              <div class="np-num" id="naziVote"></div>
+              <div class="np-desc" id="naziDesc"></div>
+            </div>
+            <div class="np-elections" id="naziElections"></div>
+          </div>
         </div>
-        <div class="np-num" id="naziVote"></div>
-        <div class="np-desc" id="naziDesc"></div>
-        <div class="np-elections" id="naziElections"></div>
       </div>
-      <div class="world-strip">
-        <div class="world-card"><div class="wc-name">世界工业生产指数（1929=100）</div><div class="wc-val" id="worldInd"></div></div>
-        <div class="world-card"><div class="wc-name">世界贸易额指数（1929=100）</div><div class="wc-val" id="worldTrade"></div></div>
-        <div class="world-card"><div class="wc-name">当年失业率最高</div><div class="wc-val sm" id="peakCountry"></div></div>
-      </div>
+
       <div class="trend">
         <div class="trend-title">工业失业率走势 · 点击折线上的圆点或图内任意位置可切换年份（悬停看数值）</div>
         <div id="trendChart"></div>
-        <div class="trend-legend">
-          <span><i style="background:#8f1d1d"></i>德国</span>
-          <span><i style="background:#24527a"></i>英国</span>
-          <span><i style="background:#2f6b3f"></i>美国（对比）</span>
-        </div>
+        <div class="trend-legend" id="trendLegend"></div>
       </div>
-      <p class="src">数据来源与口径（2026-11 核校）：① 各国失业率为<b>工业失业率</b>（工会/保险统计口径，非全体劳动力失业率），取自经济史统计资料「工业失业率」表（表150.9），四国同口径；美国劳工统计局按全体劳动力计算的失业率数值不同（1932 年 23.6%），请勿混用。② 工业产出指数为该表配套的各国制造业/工业生产指数，1929=100，为近似值。③ 世界工业生产指数（1930=86.5、1931=74.8、1932=63.8）与世界贸易额（1929 年 686 亿美元降至 1932 年 269 亿美元，约为 39%）取自国际联盟统计，转引自经济史资料。④ 纳粹党得票率取自德国国会选举结果：1928 年 2.6%（12 席）、1930 年 18.3%（107 席）、1932 年 7 月 37.3%（230 席，同年 11 月回落至 33.1%）、1933 年 3 月 43.9%（288 席）；无选举年份沿用最近一次结果。⑤ 今昔对照的中国数据为国家统计局 16—24 岁（不含在校生）城镇调查失业率。时间轴聚焦危机深化的 1929—1933 年。</p>
+
+      <div class="foot2">
+        <p class="absent"><b>图里没有苏联。</b>1930 年苏联官方宣布「消灭失业」，此后不再公布失业统计——一个宣称没有失业的国家，用什么方式让人不敢失业，这本身就是一个值得追问的「数据」。</p>
+        <details class="src"><summary>数据来源与口径（2026-11 核校）· 点击展开</summary><p>数据来源与口径（2026-11 核校）：① 各国失业率为<b>工业失业率</b>（工会/保险统计口径，非全体劳动力失业率），取自经济史统计资料「工业失业率」表（表150.9），四国同口径；美国劳工统计局按全体劳动力计算的失业率数值不同（1932 年 23.6%），请勿混用。② 工业产出指数为该表配套的各国制造业/工业生产指数，1929=100，为近似值。③ 世界工业生产指数（1930=86.5、1931=74.8、1932=63.8）与世界贸易额（1929 年 686 亿美元降至 1932 年 269 亿美元，约为 39%）取自国际联盟统计，转引自经济史资料。④ 纳粹党得票率取自德国国会选举结果：1928 年 2.6%（12 席）、1930 年 18.3%（107 席）、1932 年 7 月 37.3%（230 席，同年 11 月回落至 33.1%）、1933 年 3 月 43.9%（288 席）；无选举年份沿用最近一次结果。⑤ 今昔对照的中国数据为国家统计局 16—24 岁（不含在校生）城镇调查失业率。时间轴聚焦危机深化的 1929—1933 年。</p></details>
+      </div>
     </section>
 
     <!-- 3 政策游戏 -->
@@ -345,7 +511,7 @@
         <div class="step"><div class="sn">Ⅳ</div><div class="st">和平瓦解</div><div class="sd">重整军备、扩张、战争风险</div></div>
       </div>
       <div class="judgement">数据页显示：1932 年德国工业失业率 43.5%、美国 36.3%（工业失业率口径），世界贸易额只剩 1929 年的 39%；同年纳粹党得票率跃升至 37.3%。</div>
-      <div class="contrast">
+      <div class="grid4"><div class="contrast">
         <h3>跨时代对照：失业与就业压力</h3>
         <div class="cnote">把大萧条时期与今天放在一起看——数字口径不同，只能作定性参照，不能直接划等号。</div>
         <div class="cgrid">
@@ -362,8 +528,11 @@
         </div>
         <div class="cwarn">关键区别：大萧条是全球性经济崩溃、金本位瓦解与贸易萎缩的产物；今天的青年就业压力更多是结构性、季节性问题，经济环境与社会制度完全不同。历史提醒我们：就业稳定是社会稳定与和平的重要基础。</div>
       </div>
-      <div class="conclusion">结论：经济萧条不是战争的必然原因，但它削弱了民主制度与和平秩序，是战争风险上升的重要催化剂。</div>
+        <div class="rail4"><div class="conclusion">结论：经济萧条不是战争的必然原因，但它削弱了民主制度与和平秩序，是战争风险上升的重要催化剂。</div>
       <div class="thanks">谢谢观看 · 欢迎提问</div>
+      <div class="exit-row"><button class="exit-btn" id="exitBtn">退出放映</button></div>
+        </div>
+      </div>
     </section>
   </main>
 
@@ -410,6 +579,19 @@
     if(e.key === 'ArrowLeft'){ e.preventDefault(); go(cur - 1); }
   });
   document.getElementById('startBtn').addEventListener('click', function(){ go(1); });
+  var exitBtn = document.getElementById('exitBtn');
+  if(exitBtn){
+    exitBtn.addEventListener('click', function(){
+      if(document.fullscreenElement && document.exitFullscreen){
+        document.exitFullscreen();
+        return;
+      }
+      try{ window.close(); }catch(err){}
+      window.setTimeout(function(){
+        if(!window.closed){ go(0); }
+      }, 160);
+    });
+  }
   document.getElementById('fsBtn').addEventListener('click', function(){
     if(!document.fullscreenElement){
       if(document.documentElement.requestFullscreen){ document.documentElement.requestFullscreen(); }
@@ -427,7 +609,7 @@
     FR:{name:'法国', color:'#a8732b', unemp:[1.0,2.0,6.5,15.4,14.1], ind:[100,100,88,74,72]},
     US:{name:'美国（对比）', color:'#2f6b3f', unemp:[5.3,14.2,25.2,36.3,37.6], ind:[100,88,71,57,48]}
   };
-  var chartKeys = ['DE','UK','US'];
+  var chartKeys = ['DE','UK','FR','US'];
   var keys = ['DE','UK','FR','US'];
   var worldInd = [100,86,75,64,72];
   var worldTrade = [100,81,58,39,35];
@@ -485,7 +667,7 @@
   window.addEventListener('resize', positionTicks);
 
   function drawTrend(idx){
-    var W=1000, H=260, left=52, right=84, top=18, bottom=38;
+    var W=1000, H=185, left=52, right=84, top=12, bottom=28;
     var plotW=W-left-right, plotH=H-top-bottom, max=46;
     function X(i){ return left + i*(plotW/(years.length-1)); }
     function Y(v){ return top + plotH - (v/max)*plotH; }
@@ -527,6 +709,12 @@
     svg += '</svg>';
     trendBox.innerHTML=svg;
   }
+  var legendBox = document.getElementById('trendLegend');
+  function drawLegend(){
+    legendBox.innerHTML = chartKeys.map(function(k){
+      return '<span><i style="background:'+series[k].color+'"></i>'+series[k].name+'</span>';
+    }).join('');
+  }
   function renderYear(idx){
     document.getElementById('bigYear').textContent=years[idx];
     document.getElementById('yearMeta').textContent=yearNotes[idx];
@@ -560,8 +748,26 @@
     if(idx!==null && idx!==undefined){ selectYear(parseInt(idx,10)); }
   });
   document.getElementById('resetYear').addEventListener('click', function(){ selectYear(0); });
+  drawLegend();
   renderYear(parseInt(slider.value,10));
   positionTicks();
+
+  /* 逐年演进：录屏时点一下，从 1929 自动走到 1933 */
+  var autoBtn = document.getElementById('autoBtn'), autoTimer = null;
+  autoBtn.addEventListener('click', function(){
+    if(autoTimer){ return; }
+    selectYear(0);
+    autoBtn.disabled = true;
+    var i = 0;
+    autoTimer = window.setInterval(function(){
+      i++;
+      if(i >= years.length){
+        window.clearInterval(autoTimer); autoTimer = null; autoBtn.disabled = false;
+        return;
+      }
+      selectYear(i);
+    }, 1200);
+  });
 
   /* ---------- 政策选择 ---------- */
   var policies = {
@@ -617,7 +823,14 @@
     Array.prototype.forEach.call(document.querySelectorAll('#metrics .bar i'), function(b){ b.style.width='0%'; });
   });
 
-  go(0);
+  /* ?demo=1 或 #demo：跳过封面，只留数据页，隐藏导航 */
+  var DEMO = /[?&]demo=1/.test(location.search) || location.hash === '#demo';
+  if(DEMO){ document.body.classList.add('demo'); }
+  var pm = location.search.match(/[?&]p=(\d+)/);
+  var startPage = pm
+    ? Math.max(0, Math.min(screens.length - 1, parseInt(pm[1], 10) - 1))
+    : (DEMO ? 1 : 0);
+  go(startPage);
 })();
 </script>
 </body>
